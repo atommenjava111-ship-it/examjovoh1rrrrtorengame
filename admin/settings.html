@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GameFlux Admin - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d59f2",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-6 py-3 lg:px-10">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined text-3xl">database</span>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">GameFlux Admin</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Analytics</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Community</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary pb-1" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-4">
+<label class="hidden sm:flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+<div class="text-slate-400 flex items-center justify-center pl-3">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input w-full border-none bg-transparent focus:ring-0 text-sm placeholder:text-slate-500" placeholder="Search settings..."/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg size-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<div class="bg-primary/10 rounded-full p-0.5 border border-primary/20">
+<img alt="User profile" class="size-9 rounded-full" data-alt="Abstract blue avatar icon for admin user profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZa9oPrP2o_FMeuOYo_UyyRTiWD_UWtt6G_3QPsZNJ3mx7fGQU2wIVbK2-E1fkivnEDqNhgWtEdZxXYYYnXnHsJpgr49luqKf0YhyKMWLd9bdWV4P57zgXlb8Vst9OL-vt02K-XRqlBhFkH9HR77M6MyZ_-6F_dT5c369a4VMM2AoMvWovyru1KeM3U43nNspI_Z5HP36V51RP9Nup7E1eoYDvR570HD8h1GXKDcVyoDqlsLn52w361aTOyo5qnTafcnolPFzlCFU1"/>
+</div>
+</div>
+</div>
+</header>
+<main class="px-6 py-8 lg:px-40 flex-1">
+<div class="max-w-[1000px] mx-auto">
+<!-- Page Title & Description -->
+<div class="mb-8">
+<h1 class="text-slate-900 dark:text-white text-3xl font-black tracking-tight mb-2">Settings</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base">Configure your platform preferences, manage security, and invite team members.</p>
+</div>
+<!-- Tab Navigation -->
+<div class="border-b border-slate-200 dark:border-slate-800 mb-8 overflow-x-auto">
+<div class="flex gap-8 min-w-max">
+<a class="border-b-2 border-primary text-primary px-1 pb-4 text-sm font-bold flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-lg">settings</span> General
+                            </a>
+<a class="border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 px-1 pb-4 text-sm font-medium flex items-center gap-2 transition-all" href="#">
+<span class="material-symbols-outlined text-lg">shield</span> Security
+                            </a>
+<a class="border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 px-1 pb-4 text-sm font-medium flex items-center gap-2 transition-all" href="#">
+<span class="material-symbols-outlined text-lg">notifications_active</span> Notifications
+                            </a>
+<a class="border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 px-1 pb-4 text-sm font-medium flex items-center gap-2 transition-all" href="#">
+<span class="material-symbols-outlined text-lg">group</span> Team
+                            </a>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Forms -->
+<div class="lg:col-span-2 space-y-8">
+<!-- Site Information Section -->
+<section class="bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-xl p-6">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold mb-6">Site Information</h3>
+<div class="space-y-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Site Name</label>
+<input class="form-input rounded-lg bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:border-primary focus:ring-primary w-full h-12 px-4" type="text" value="GameFlux Global"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Site Logo</label>
+<div class="mt-1 flex items-center gap-5">
+<div class="size-20 rounded-xl bg-slate-100 dark:bg-slate-900 flex items-center justify-center border-2 border-dashed border-slate-300 dark:border-slate-700 overflow-hidden">
+<span class="material-symbols-outlined text-slate-400 text-3xl">image</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex gap-3">
+<button class="bg-primary text-white text-xs font-bold py-2 px-4 rounded-lg hover:bg-primary/90 transition-colors">Upload New</button>
+<button class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold py-2 px-4 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Remove</button>
+</div>
+<p class="text-xs text-slate-500">JPG, PNG or SVG. Max 2MB.</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Admin Email</label>
+<input class="form-input rounded-lg bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:border-primary focus:ring-primary w-full h-12 px-4" type="email" value="admin@gameflux.io"/>
+</div>
+</div>
+</section>
+<!-- Password Section -->
+<section class="bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-xl p-6">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold mb-6">Security &amp; Password</h3>
+<div class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">New Password</label>
+<div class="relative">
+<input class="form-input rounded-lg bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:border-primary focus:ring-primary w-full h-12 px-4" placeholder="••••••••" type="password"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-slate-400 cursor-pointer">visibility</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Confirm Password</label>
+<div class="relative">
+<input class="form-input rounded-lg bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:border-primary focus:ring-primary w-full h-12 px-4" placeholder="••••••••" type="password"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-slate-400 cursor-pointer">visibility</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-primary/5 rounded-xl border border-primary/20">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">Two-Factor Authentication</p>
+<p class="text-xs text-slate-500">Secure your account with 2FA verification.</p>
+</div>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-primary" role="switch">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Sidebar settings -->
+<div class="space-y-8">
+<!-- Email Notifications Toggle Area -->
+<section class="bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-xl p-6">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold mb-6">Email Notifications</h3>
+<div class="space-y-6">
+<div class="flex items-start justify-between">
+<div class="max-w-[80%]">
+<p class="text-sm font-semibold text-slate-900 dark:text-white">System Alerts</p>
+<p class="text-xs text-slate-500 leading-relaxed">Critical errors and performance issues.</p>
+</div>
+<button class="relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-primary" role="switch">
+<span class="translate-x-4 pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</div>
+<div class="flex items-start justify-between">
+<div class="max-w-[80%]">
+<p class="text-sm font-semibold text-slate-900 dark:text-white">New User Signups</p>
+<p class="text-xs text-slate-500 leading-relaxed">Daily digest of new registrations.</p>
+</div>
+<button class="relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-slate-300 dark:bg-slate-700" role="switch">
+<span class="translate-x-0 pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</div>
+<div class="flex items-start justify-between">
+<div class="max-w-[80%]">
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Marketing Updates</p>
+<p class="text-xs text-slate-500 leading-relaxed">Newsletter and promotion alerts.</p>
+</div>
+<button class="relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-slate-300 dark:bg-slate-700" role="switch">
+<span class="translate-x-0 pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- Quick Stats Card -->
+<div class="bg-primary p-6 rounded-xl text-white relative overflow-hidden group">
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-white/10 text-9xl group-hover:scale-110 transition-transform">auto_awesome</span>
+<h4 class="text-xl font-bold mb-2">Cloud Storage</h4>
+<p class="text-primary-foreground/80 text-sm mb-4">You have used 85% of your total site assets storage.</p>
+<div class="w-full bg-white/20 h-2 rounded-full mb-6">
+<div class="bg-white h-2 rounded-full w-[85%]"></div>
+</div>
+<button class="w-full py-2 bg-white text-primary rounded-lg font-bold text-sm hover:bg-slate-50 transition-colors">Upgrade Plan</button>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="mt-12 flex items-center justify-between border-t border-slate-200 dark:border-slate-800 pt-8">
+<div class="flex gap-4">
+<button class="px-6 py-3 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">save</span> Save Changes
+                             </button>
+<button class="px-6 py-3 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+                                Cancel
+                             </button>
+</div>
+<p class="text-sm text-slate-500 italic hidden sm:block">Last updated: 2 hours ago by admin</p>
+</div>
+<!-- Extra: Team Preview (Simplified Table) -->
+<div class="mt-16 bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+<div>
+<h3 class="text-slate-900 dark:text-white text-lg font-bold">Manage Team</h3>
+<p class="text-xs text-slate-500">Currently 3 active administrators</p>
+</div>
+<button class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">person_add</span> Invite
+                            </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead>
+<tr class="text-slate-500 border-b border-slate-200 dark:border-slate-800">
+<th class="px-6 py-4 font-semibold">Member</th>
+<th class="px-6 py-4 font-semibold">Role</th>
+<th class="px-6 py-4 font-semibold">Status</th>
+<th class="px-6 py-4 font-semibold text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
+<td class="px-6 py-4 flex items-center gap-3">
+<img alt="Alex" class="size-8 rounded-full" data-alt="Small round headshot of team member Alex" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAksYu-h16rDAMEiHSxtJJo7xU2SzvNuqGM5BMlTZJXbaVeJNzIoilvzSJYbUhv_TFo_GQhBUkWvwewhw_2ldYsPqirG35_B4wQdnSTjcJdtw4LJT_S1jvfeIq44gPTtpmAf9JZD31VZjg4-SkAJ9_Acfyn1nREDUXoPmXY3nlHPEJMaHzF1ndQd3ZHCCt68LTUCdJIeGs4twwor3jLrKshrosUOhO-2_axbld9KEB05dioZL6oSUgjYjFTULltCxUbPe8DSUNB3_5C"/>
+<span class="font-medium text-slate-900 dark:text-white">Alex Johnson</span>
+</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-400">Owner</td>
+<td class="px-6 py-4">
+<span class="bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 px-2 py-0.5 rounded-full text-[11px] font-bold">Active</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-slate-900 dark:hover:text-white"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
+<td class="px-6 py-4 flex items-center gap-3">
+<img alt="Sarah" class="size-8 rounded-full" data-alt="Small round headshot of team member Sarah" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl5edHwshmgZVtcC0kUKib3xSt43tkhk9f-X0nZAfa0lT9BLNVSciP8GtojUs_udDnTvSZe_0chp7Iu5uH3C_sSI2YBSuVPte6WfaEmRUyI07yW2FJra3JGNnE6K3c14aOcujWDBzniHPuMVgc8SdPUfMW2-TBMPVXqSyJkBsVtxGayUSv7B7-mFR_vk5OnxWkUALS-GA01Fn6bkU_CwJUWokwojovxFK4XsD1raV-B0lA_RdgdankaoqTAH5OushoI7crZbMUru8Q"/>
+<span class="font-medium text-slate-900 dark:text-white">Sarah Smith</span>
+</td>
+<td class="px-6 py-4 text-slate-600 dark:text-slate-400">Moderator</td>
+<td class="px-6 py-4">
+<span class="bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 px-2 py-0.5 rounded-full text-[11px] font-bold">Active</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-slate-900 dark:hover:text-white"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

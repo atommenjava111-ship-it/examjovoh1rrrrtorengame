@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>GameFlux | Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d59f2",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#05070a",
+                        "surface-dark": "#0f1219",
+                        "border-dark": "#1e293b",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 10px;
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(13, 89, 242, 0.3);
+        }
+
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            background: rgba(15, 18, 25, 0.8);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display transition-colors duration-200">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <aside
+            class="w-64 border-r border-slate-200 dark:border-border-dark bg-white dark:bg-surface-dark flex flex-col z-20">
+            <div class="p-6 flex items-center gap-3">
+                <div class="p-2 bg-primary rounded-lg text-white">
+                    <span class="material-symbols-outlined fill-1">rocket_launch</span>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white uppercase">GameFlux</span>
+            </div>
+            <nav class="flex-1 px-4 space-y-1 py-4">
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary border-r-2 border-primary"
+                    href="#">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/5 hover:text-primary transition-all"
+                    href="./manangegame.html">
+                    <span class="material-symbols-outlined text-[22px]">videogame_asset</span>
+                    <span class="font-medium">Manage Games</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/5 hover:text-primary transition-all"
+                    href="../index.html">
+                    <span class="material-symbols-outlined text-[22px]">group</span>
+                    <span class="font-medium">Users</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/5 hover:text-primary transition-all"
+                    href="">
+                    <span class="material-symbols-outlined text-[22px]">monitoring</span>
+                    <span class="font-medium">Analytics</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/5 hover:text-primary transition-all"
+                    href="./settings.html">
+                    <span class="material-symbols-outlined text-[22px]">settings</span>
+                    <span class="font-medium">Settings</span>
+                </a>
+            </nav>
+            <div class="p-4 border-t border-slate-200 dark:border-border-dark">
+                <div class="bg-primary/10 rounded-xl p-4">
+                    <p class="text-xs text-primary font-bold uppercase tracking-wider mb-2">System Status</p>
+                    <div class="flex items-center gap-2">
+                        <span class="relative flex h-2 w-2">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                        </span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Nodes Operational</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col overflow-hidden relative">
+            <!-- Top Bar -->
+            <header
+                class="h-16 border-b border-slate-200 dark:border-border-dark glass-panel flex items-center justify-between px-8 sticky top-0 z-10">
+                <div class="flex-1 max-w-xl">
+                    <div class="relative group">
+                        <span
+                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+                        <input id="search"
+                            class="w-full pl-10 pr-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-border-dark focus:border-primary focus:ring-1 focus:ring-primary outline-none text-sm transition-all"
+                            placeholder="Search for games, users, or logs..." type="text" />
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <button class="relative p-2 text-slate-500 hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span
+                            class="absolute top-2 right-2 h-2 w-2 bg-primary rounded-full ring-2 ring-white dark:ring-surface-dark"></span>
+                    </button>
+                    <div class="h-8 w-[1px] bg-slate-200 dark:bg-border-dark"></div>
+                    <div class="flex items-center gap-3">
+                        <div class="text-right">
+                            <p class="text-sm font-semibold text-slate-900 dark:text-white leading-none">Admin X</p>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 font-medium uppercase mt-1">Super
+                                Admin</p>
+                        </div>
+                        <div class="h-10 w-10 rounded-full border-2 border-primary/20 p-0.5">
+                            <img class="h-full w-full rounded-full object-cover" data-alt="Admin user avatar"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPaw_ur_mmcXAerwfTxUfenvUiwKX5cjiBQxQ8WeHCTUJ1rY3RaqP7KbsRhxHbbyq1KXqI67zy2rMpcmKR07fZPRFsS7fdM8nFJ2ut1L8i7RA8QnIPGCjOQuoa0wSGtKJcCQeEW62az0subz_TvT8bzqN_egie5TnggC8xeLi1MYSvdwnNHZlmBsskplFzazHfwP2Nefv4nqlczqMCYtHIrtZEXpVlRG4HXzsapAC-Zf31kThfYDKCbWPTzFmXQWnF1SpGp-HyW6N4" />
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- Scrollable Content -->
+            <div class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+                <div class="bg-white rounded-xl shadow-lg mb-4 p-6">
+                    <form onsubmit="event.preventDefault()">
+                        <input type="text" id="gameName" placeholder="Enter game name"
+                            class="border border-gray-300 rounded-lg px-4 py-1">
+                        <input type="url" id="gameImg" placeholder="enter img url"
+                            class="border border-gray-300 rounded-lg px-4 py-1">
+
+                        <input type="date" id="gameDate" class="border border-gray-300 rounded-lg px-4 py-1">
+                        <input type="text" id="gameJanr" placeholder="enter game janr"
+                            class="border border-gray-300 rounded-lg px-4 py-1">
+                        <input type="text" id="gamerate" placeholder="enter game rate"
+                            class="border border-gray-300 rounded-lg px-4 py-1">
+                        <input type="text" id="gamestorage" placeholder="enter game storege"
+                            class="border border-gray-300 rounded-lg px-4 py-1">
+                        <textarea id="gameDesc" placeholder="enter game description "
+                            class="border border-gray-300 rounded-lg px-4 py-1 block mt-4 w-full h-[100px] resize-none focus:outline-none"></textarea>
+                        <button id="addgame" class="bg-blue-500 rounded-lg p-2 mt-4 text-white">Add
+                            Game</button>
+                    </form>
+                </div>
+                <!-- Manage Games Table -->
+                <div
+                    class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark overflow-hidden">
+                    <div
+                        class="p-6 border-b border-slate-200 dark:border-border-dark flex items-center justify-between">
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white">Recent Uploads</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Management interface for your torrent
+                                database</p>
+                        </div>
+                        <button
+                            class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors rounded-lg text-sm font-semibold">
+                            <span class="material-symbols-outlined text-sm">filter_list</span>
+                            Filters
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead
+                                class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-widest">
+                                <tr>
+                                    <th class="px-6 py-4">Game</th>
+                                    <th class="px-6 py-4">Category</th>
+                                    <th class="px-6 py-4">Size</th>
+                                    <th class="px-6 py-4">Added On</th>
+                                    <th class="px-6 py-4">Downloads</th>
+                                    <th class="px-6 py-4 text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-border-dark">
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="../admin.js"></script>
+</body>
+
+</html>

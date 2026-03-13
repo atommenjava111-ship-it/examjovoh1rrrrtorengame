@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>GameFlux | Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d59f2",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#05070a",
+                        "surface-dark": "#0f1219",
+                        "border-dark": "#1e293b",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 10px;
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(13, 89, 242, 0.3);
+        }
+
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            background: rgba(15, 18, 25, 0.8);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display transition-colors duration-200">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <aside
+            class="w-64 border-r border-slate-200 dark:border-border-dark bg-white dark:bg-surface-dark flex flex-col z-20">
+            <div class="p-6 flex items-center gap-3">
+                <div class="p-2 bg-primary rounded-lg text-white">
+                    <span class="material-symbols-outlined fill-1">rocket_launch</span>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white uppercase">GameFlux</span>
+            </div>
+            <nav class="flex-1 px-4 space-y-1 py-4">
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary border-r-2 border-primary"
+                    href="#">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/5 hover:text-primary transition-all"
+                    href="./manangegame.html">
+                    <span class="material-symbols-outlined text-[22px]">videogame_asset</span>
+                    <span class="font-medium">Manage Games</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/5 hover:text-primary transition-all"
+                    href="#">
+                    <span class="material-symbols-outlined text-[22px]">group</span>
+                    <span class="font-medium">Users</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/5 hover:text-primary transition-all"
+                    href="#">
+                    <span class="material-symbols-outlined text-[22px]">monitoring</span>
+                    <span class="font-medium">Analytics</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/5 hover:text-primary transition-all"
+                    href="#">
+                    <span class="material-symbols-outlined text-[22px]">settings</span>
+                    <span class="font-medium">Settings</span>
+                </a>
+            </nav>
+            <div class="p-4 border-t border-slate-200 dark:border-border-dark">
+                <div class="bg-primary/10 rounded-xl p-4">
+                    <p class="text-xs text-primary font-bold uppercase tracking-wider mb-2">System Status</p>
+                    <div class="flex items-center gap-2">
+                        <span class="relative flex h-2 w-2">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                        </span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Nodes Operational</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col overflow-hidden relative">
+            <!-- Top Bar -->
+            <header
+                class="h-16 border-b border-slate-200 dark:border-border-dark glass-panel flex items-center justify-between px-8 sticky top-0 z-10">
+                <div class="flex-1 max-w-xl">
+                    <div class="relative group">
+                        <span
+                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+                        <input
+                            class="w-full pl-10 pr-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-border-dark focus:border-primary focus:ring-1 focus:ring-primary outline-none text-sm transition-all"
+                            placeholder="Search for games, users, or logs..." type="text" />
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <button class="relative p-2 text-slate-500 hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span
+                            class="absolute top-2 right-2 h-2 w-2 bg-primary rounded-full ring-2 ring-white dark:ring-surface-dark"></span>
+                    </button>
+                    <div class="h-8 w-[1px] bg-slate-200 dark:bg-border-dark"></div>
+                    <div class="flex items-center gap-3">
+                        <div class="text-right">
+                            <p class="text-sm font-semibold text-slate-900 dark:text-white leading-none">Admin X</p>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 font-medium uppercase mt-1">Super
+                                Admin</p>
+                        </div>
+                        <div class="h-10 w-10 rounded-full border-2 border-primary/20 p-0.5">
+                            <img class="h-full w-full rounded-full object-cover" data-alt="Admin user avatar"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPaw_ur_mmcXAerwfTxUfenvUiwKX5cjiBQxQ8WeHCTUJ1rY3RaqP7KbsRhxHbbyq1KXqI67zy2rMpcmKR07fZPRFsS7fdM8nFJ2ut1L8i7RA8QnIPGCjOQuoa0wSGtKJcCQeEW62az0subz_TvT8bzqN_egie5TnggC8xeLi1MYSvdwnNHZlmBsskplFzazHfwP2Nefv4nqlczqMCYtHIrtZEXpVlRG4HXzsapAC-Zf31kThfYDKCbWPTzFmXQWnF1SpGp-HyW6N4" />
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- Scrollable Content -->
+            <div class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+                <!-- Stat Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div
+                        class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-border-dark relative overflow-hidden group">
+                        <div
+                            class="absolute right-0 bottom-0 opacity-10 scale-150 rotate-12 group-hover:rotate-0 transition-transform duration-500">
+                            <span class="material-symbols-outlined text-8xl text-primary">videogame_asset</span>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Games</p>
+                        <h3 class="text-3xl font-bold mt-1 text-slate-900 dark:text-white">4,281</h3>
+                        <div class="flex items-center gap-1 mt-2 text-green-500 text-xs font-bold">
+                            <span class="material-symbols-outlined text-sm">trending_up</span>
+                            <span>+12.5%</span>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-border-dark relative overflow-hidden group">
+                        <div
+                            class="absolute right-0 bottom-0 opacity-10 scale-150 rotate-12 group-hover:rotate-0 transition-transform duration-500">
+                            <span class="material-symbols-outlined text-8xl text-primary">download</span>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Downloads</p>
+                        <h3 class="text-3xl font-bold mt-1 text-slate-900 dark:text-white">1.2M</h3>
+                        <div class="flex items-center gap-1 mt-2 text-green-500 text-xs font-bold">
+                            <span class="material-symbols-outlined text-sm">trending_up</span>
+                            <span>+5.4%</span>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-border-dark relative overflow-hidden group">
+                        <div
+                            class="absolute right-0 bottom-0 opacity-10 scale-150 rotate-12 group-hover:rotate-0 transition-transform duration-500">
+                            <span class="material-symbols-outlined text-8xl text-primary">person</span>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Active Users</p>
+                        <h3 class="text-3xl font-bold mt-1 text-slate-900 dark:text-white">85.4K</h3>
+                        <div class="flex items-center gap-1 mt-2 text-green-500 text-xs font-bold">
+                            <span class="material-symbols-outlined text-sm">trending_up</span>
+                            <span>+18%</span>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-border-dark relative overflow-hidden group">
+                        <div
+                            class="absolute right-0 bottom-0 opacity-10 scale-150 rotate-12 group-hover:rotate-0 transition-transform duration-500">
+                            <span class="material-symbols-outlined text-8xl text-primary">payments</span>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Monthly Revenue</p>
+                        <h3 class="text-3xl font-bold mt-1 text-slate-900 dark:text-white">$12.5K</h3>
+                        <div class="flex items-center gap-1 mt-2 text-red-500 text-xs font-bold">
+                            <span class="material-symbols-outlined text-sm">trending_down</span>
+                            <span>-2.1%</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Charts and Add Game Section -->
+                <div class="mb-8">
+                    <!-- Analytics Chart -->
+                    <div class="w-full h-[500px]">
+                        <canvas id="myChart"></canvas>
+                    </div>
+                    <!-- Add New Game Form -->
+                    <div
+                        class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-border-dark">
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Add New Game</h4>
+                        <form class="space-y-4">
+                            <div>
+                                <label
+                                    class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide block mb-1">Game
+                                    Title</label>
+                                <input
+                                    class="w-full bg-slate-100 dark:bg-slate-800/50 border-slate-200 dark:border-border-dark rounded-lg text-sm p-2.5 focus:ring-primary focus:border-primary outline-none"
+                                    placeholder="e.g. Cyberpunk 2077" type="text" />
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label
+                                        class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide block mb-1">Category</label>
+                                    <select
+                                        class="w-full bg-slate-100 dark:bg-slate-800/50 border-slate-200 dark:border-border-dark rounded-lg text-sm p-2.5 focus:ring-primary focus:border-primary outline-none">
+                                        <option>RPG</option>
+                                        <option>Action</option>
+                                        <option>Simulation</option>
+                                        <option>Strategy</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label
+                                        class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide block mb-1">Size
+                                        (GB)</label>
+                                    <input
+                                        class="w-full bg-slate-100 dark:bg-slate-800/50 border-slate-200 dark:border-border-dark rounded-lg text-sm p-2.5 focus:ring-primary focus:border-primary outline-none"
+                                        placeholder="0.00" type="number" />
+                                </div>
+                            </div>
+                            <div>
+                                <label
+                                    class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide block mb-1">Game
+                                    Thumbnail</label>
+                                <div
+                                    class="border-2 border-dashed border-slate-200 dark:border-border-dark rounded-xl p-6 text-center hover:border-primary transition-colors cursor-pointer">
+                                    <span
+                                        class="material-symbols-outlined text-slate-400 mb-2">add_photo_alternate</span>
+                                    <p class="text-xs text-slate-500">Click or drag to upload image</p>
+                                </div>
+                            </div>
+                            <button
+                                class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3 rounded-lg text-sm neon-glow transition-all"
+                                type="submit">
+                                Upload Game
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <!-- Manage Games Table -->
+                <div
+                    class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark overflow-hidden">
+                    <div
+                        class="p-6 border-b border-slate-200 dark:border-border-dark flex items-center justify-between">
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white">Recent Uploads</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Management interface for your torrent
+                                database</p>
+                        </div>
+                        <button
+                            class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors rounded-lg text-sm font-semibold">
+                            <span class="material-symbols-outlined text-sm">filter_list</span>
+                            Filters
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead
+                                class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-widest">
+                                <tr>
+                                    <th class="px-6 py-4">Game</th>
+                                    <th class="px-6 py-4">Category</th>
+                                    <th class="px-6 py-4">Size</th>
+                                    <th class="px-6 py-4">Added On</th>
+                                    <th class="px-6 py-4">Downloads</th>
+                                    <th class="px-6 py-4 text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-border-dark">
+                                <tr class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors group">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="h-10 w-10 rounded overflow-hidden bg-slate-200">
+                                                <img class="h-full w-full object-cover"
+                                                    data-alt="Cyberpunk 2077 cover image"
+                                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRD3ZeSiH0CP5QFlDSlTcDNK7HiklJU6_nWwtHFfIFQJ3jif2-ggukNvbEKy9ecS7xo-6VrELPn8vszOyF_-EF3Tgh1VJLc76UP3T29p9-3dbR4oy9vqb_k1PMoLrEumAjnmOFDgXNHE-D7_mN4QNyeTMG2YbSfyML1Dredhj1Vmo9gQ_yOIasKLhOFJCok92qHam4-hBGcULs1TNrIelNLldUscVdHjuaz3rNgNdoxqzpe3uLUBgfGAubI7q9Z3KnFaR3jwYAo8yT" />
+                                            </div>
+                                            <span class="font-semibold text-slate-900 dark:text-slate-200">Cyberpunk
+                                                2077</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400">RPG</td>
+                                    <td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400">68.5 GB</td>
+                                    <td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400">Oct 24, 2023</td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase">12,402</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <button
+                                                class="p-2 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+                                                <span class="material-symbols-outlined text-[18px]">edit</span>
+                                            </button>
+                                            <button
+                                                class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-all">
+                                                <span class="material-symbols-outlined text-[18px]">delete</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors group">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="h-10 w-10 rounded overflow-hidden bg-slate-200">
+                                                <img class="h-full w-full object-cover"
+                                                    data-alt="Elden Ring cover image"
+                                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWfgvS9EKmMu0YJFw5o2EMvHXeXDMZ-9GlluyqE0K3vna7CmXTunKRBO57THIywj5CzG46J3GfBtZ8OaNTpATZaoGNS7dEFruxNQQQnsdSKUEkMOJCHq_Yc8nQcPQdQuoShJWb2G_3005Z-iea5EXG36nm65kljBdzEdnair23e2Ld85Y1TQ8pAEY-_HU7lykTHOGoIZA9zbTYYk0V_jdz7MTDVqEd8m8z_AEmfBtnLyt8sXwhA_6g-j30kTnHIVLH8YoeZRN8HJdo" />
+                                            </div>
+                                            <span class="font-semibold text-slate-900 dark:text-slate-200">Elden
+                                                Ring</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400">Action</td>
+                                    <td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400">45.2 GB</td>
+                                    <td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400">Nov 12, 2023</td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase">8,921</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <button
+                                                class="p-2 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+                                                <span class="material-symbols-outlined text-[18px]">edit</span>
+                                            </button>
+                                            <button
+                                                class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-all">
+                                                <span class="material-symbols-outlined text-[18px]">delete</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 dark:hover:bg-primary/5 transition-colors group">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="h-10 w-10 rounded overflow-hidden bg-slate-200">
+                                                <img class="h-full w-full object-cover"
+                                                    data-alt="Stardew Valley cover image"
+                                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEQw8nOMRfBbPSiQ8w1pfX9N5WDU0onXFCQEGhZdriOlO4HOv-dXCKEPzkRmnwswulPsTKwlB_FFzDKxokXf5faFNscEzzy0iL7JCBpBmFJS8g-MfFhKQDMNOttRpEyjPgVJ0RdTlybO1XEql6Cyy9GXROj5gDCJn2CAOcGqzknnw3bh4dt1TWFyzDk3niO5SzAN5oQpAwB8KAgnlCJoXlhVfnQqgnHxwl1Jw5NU_F4wCF5PGCn0Rz425D8rifmVpJfJlSQeLqAEnE" />
+                                            </div>
+                                            <span class="font-semibold text-slate-900 dark:text-slate-200">Stardew
+                                                Valley</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400">Simulation</td>
+                                    <td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400">0.5 GB</td>
+                                    <td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-400">Dec 01, 2023</td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase">24,110</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <button
+                                                class="p-2 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+                                                <span class="material-symbols-outlined text-[18px]">edit</span>
+                                            </button>
+                                            <button
+                                                class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-all">
+                                                <span class="material-symbols-outlined text-[18px]">delete</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div
+                        class="px-6 py-4 border-t border-slate-100 dark:divide-border-dark flex items-center justify-between">
+                        <p class="text-xs font-medium text-slate-500 uppercase tracking-widest">Showing 3 of 4,281 games
+                        </p>
+                        <div class="flex gap-2">
+                            <button
+                                class="p-1 px-2 border border-slate-200 dark:border-border-dark rounded-md text-slate-400 disabled:opacity-50"
+                                disabled="">
+                                <span class="material-symbols-outlined text-sm">chevron_left</span>
+                            </button>
+                            <button
+                                class="p-1 px-2 border border-slate-200 dark:border-border-dark rounded-md text-slate-400 hover:bg-primary hover:text-white transition-all">
+                                <span class="material-symbols-outlined text-sm">chevron_right</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Absolute Overlay Decorative Element -->
+            <div
+                class="absolute top-0 right-0 h-96 w-96 bg-primary/5 blur-[120px] rounded-full pointer-events-none -mr-48 -mt-48">
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./analistic.js"></script>
+</body>
+
+</html>

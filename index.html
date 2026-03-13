@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>GameFlux | Ultimate Gaming Hub</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d59f2",
+                        "accent-purple": "#a855f7",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#0a0a0c",
+                        "surface-dark": "#16161a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(12px);
+        }
+
+        .neon-glow:hover {
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+        }
+
+        .primary-glow {
+            box-shadow: 0 0 20px rgba(13, 89, 242, 0.3);
+        }
+
+        .swiper img {
+            width: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen">
+    <!-- Header -->
+    <header class="glass-nav sticky top-0 z-50 border-b border-slate-200 dark:border-white/10">
+        <div class="max-w-[1400px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
+            <!-- Logo -->
+            <div class="flex items-center gap-3 shrink-0">
+                <div class="size-9 bg-primary rounded-lg flex items-center justify-center primary-glow">
+                    <span class="material-symbols-outlined text-white text-2xl">grid_view</span>
+                </div>
+                <h1 class="text-xl font-900 tracking-tighter uppercase italic">Game<span
+                        class="text-primary">Flux</span></h1>
+            </div>
+            <!-- Search Bar -->
+            <div class="flex-1 max-w-2xl hidden md:block">
+                <div class="relative group">
+                    <span
+                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+                    <input id="search"
+                        class="w-full bg-slate-100 dark:bg-white/5 border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/50 placeholder:text-slate-500"
+                        placeholder="Search for games, updates, or DLCs..." type="text" />
+                </div>
+            </div>
+            <!-- Navigation -->
+            <nav class="hidden lg:flex items-center gap-8 shrink-0">
+                <a class="text-sm font-semibold hover:text-primary transition-colors text-primary border-b-2 border-primary py-5"
+                    href="#">Home</a>
+                <a class="text-sm font-semibold hover:text-primary transition-colors py-5 text-slate-400"
+                    href="#">Trending</a>
+                <a class="text-sm font-semibold hover:text-primary transition-colors py-5 text-slate-400"
+                    href="#">Categories</a>
+                <a class="text-sm font-semibold hover:text-primary transition-colors py-5 text-slate-400"
+                    href="#">Community</a>
+            </nav>
+            <!-- Auth Buttons -->
+            <div class="flex items-center gap-3 shrink-0">
+                <a href="./singup.html"> <button
+                        class="px-4 py-2 text-sm font-bold text-slate-400 hover:text-white transition-colors border border-[2px] rounded-[20px] bg-blue-400 ">Login</button></a>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-[1400px] mx-auto px-6 py-8">
+        <!-- Hero Section -->
+        <section class="relative rounded-xl overflow-hidden mb-12 h-[500px] group">
+            <div class="swiper">
+                <div class="swiper-wrapper">
+                    <!-- <div class="swiper-slide"><img
+                            src="https://asilmedia.org/rasmlar/images/2020/07/30/assassins-creed-2016-turkce-dublaj-720p.jpg"
+                            alt=""></div>
+                    <div class="swiper-slide"><img
+                            src="https://t4.ftcdn.net/jpg/04/21/24/77/360_F_421247758_st0YftYSez6gg3x3jP96ih6tIEctyFxg.jpg"
+                            alt=""></div>
+                    <div class="swiper-slide"><img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbfYGGi299p-bbYsh7r_hIMWg_sJg11rjubw&s"
+                            alt=""></div> -->
+                </div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+            </div>
+            <div class="relative h-full flex flex-col justify-center px-12 max-w-2xl">
+                <div class="flex items-center gap-2 mb-4">
+                    <span
+                        class="px-3 py-1 bg-accent-purple/20 text-accent-purple text-xs font-bold rounded uppercase tracking-wider border border-accent-purple/30">Featured
+                        Title</span>
+                    <span
+                        class="px-3 py-1 bg-primary/20 text-primary text-xs font-bold rounded uppercase tracking-wider border border-primary/30">V2.1
+                        Update</span>
+                </div>
+                <h2 class="text-6xl font-900 leading-[1.1] mb-4 drop-shadow-lg tracking-tight">Cyberpunk 2077: Phantom
+                    Liberty</h2>
+                <p class="text-lg text-slate-300 mb-8 leading-relaxed">Night City awaits. Embark on a high-stakes
+                    mission of espionage and survival. Featuring the latest performance patches and Redmod support.</p>
+                <div class="flex items-center gap-4">
+                    <!-- <button
+                        class="flex items-center gap-2 px-8 py-4 bg-primary text-white font-bold rounded-lg hover:bg-blue-600 transition-all primary-glow scale-100 hover:scale-105 active:scale-95">
+                        <span class="material-symbols-outlined">download</span>
+                        Download Now
+                    </button> -->
+                    <!-- <button
+                        class="p-4 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-all backdrop-blur-md border border-white/10">
+                        <span class="material-symbols-outlined">bookmark</span>
+                    </button> -->
+                </div>
+            </div>
+        </section>
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar -->
+            <aside class="lg:w-72 shrink-0 flex flex-col gap-8">
+                <!-- Categories -->
+                <div class="bg-surface-dark border border-white/5 rounded-xl p-6">
+                    <h3 class="text-lg font-bold mb-4 flex items-center gap-2 text-primary">
+                        <span class="material-symbols-outlined">category</span> Categories
+                    </h3>
+                    <div class="flex flex-col gap-1">
+                        <a class="flex items-center justify-between p-2 rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-all group"
+                            href="#">
+                            <span class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-xl">swords</span> Action</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded">1.2k</span>
+                        </a>
+                        <a class="flex items-center justify-between p-2 rounded-lg bg-primary/10 text-primary transition-all group border border-primary/20"
+                            href="#">
+                            <span class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-xl">map</span> Adventure</span>
+                            <span class="text-xs bg-primary/20 px-2 py-1 rounded">840</span>
+                        </a>
+                        <a class="flex items-center justify-between p-2 rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-all group"
+                            href="#">
+                            <span class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-xl">strategy</span> Strategy</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded">430</span>
+                        </a>
+                        <a class="flex items-center justify-between p-2 rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-all group"
+                            href="#">
+                            <span class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-xl">sports_esports</span> Sports</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded">210</span>
+                        </a>
+                        <a class="flex items-center justify-between p-2 rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-all group"
+                            href="#">
+                            <span class="flex items-center gap-3"><span
+                                    class="material-symbols-outlined text-xl">visibility</span> RPG</span>
+                            <span class="text-xs bg-white/5 px-2 py-1 rounded">950</span>
+                        </a>
+                    </div>
+                </div>
+
+            </aside>
+            <!-- Main Content Grid -->
+            <div class="flex-1">
+
+                <div id="row" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Game Card 1 -->
+                    <!-- <div 
+                        class="group bg-surface-dark border border-white/5 rounded-xl overflow-hidden hover:border-primary/50 transition-all hover:-translate-y-1">
+                        <div class="aspect-[3/4] relative overflow-hidden">
+                            <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                data-alt="Fantasy dark landscape warrior"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuADyfmRYCMcBqrijuhLPWmMmLlr4-yfLdPqF-KYrl1QStXoENRXH2VGFKEBhRRigHH9hXWQIeXOLzugNu78nveF1yUzQSc2qvAb0LEQpiXCixAsXBOSv69WN84KgTlbOPcDofMlG2CItUgnL-3WzTUPxqIqGsEOL78q4B5ff29heyiy4mSKBj8AiNPfBEGBhYGUzKboultF68Mrn_9rBV3G_rQfWX3kwki13XxudB3pqXIwYWCfibaAylG3yMzdh_AZ-QHJb6IyL7yG" />
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+
+                            </div>
+                            <div class="absolute top-2 right-2 flex flex-col gap-2">
+                                <button
+                                    class="p-2 bg-black/60 backdrop-blur-md rounded-lg text-white hover:text-accent-purple transition-colors">
+                                    <span
+                                        class="material-symbols-outlined text-[20px] fill-0 hover:fill-1">favorite</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-lg mb-1 truncate">Elden Ring</h3>
+                            <div class="flex flex-wrap gap-1 mb-3">
+                                <span
+                                    class="text-[10px] uppercase font-black bg-accent-purple/10 text-accent-purple px-1.5 py-0.5 rounded">Action</span>
+                                <span
+                                    class="text-[10px] uppercase font-black bg-blue-500/10 text-blue-500 px-1.5 py-0.5 rounded">RPG</span>
+                            </div>
+                         
+                        </div>
+                    </div> -->
+
+
+
+                </div>
+                <!-- <div class="mt-10 flex justify-center">
+                    <button
+                        class="px-8 py-3 bg-white/5 hover:bg-white/10 text-white font-bold rounded-lg border border-white/10 transition-all flex items-center gap-2">
+                        View All Games <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                </div> -->
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-surface-dark border-t border-white/5 mt-20">
+        <div class="max-w-[1400px] mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <!-- Brand -->
+                <div class="flex flex-col gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="size-8 bg-primary rounded flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-xl">grid_view</span>
+                        </div>
+                        <h2 class="text-lg font-900 tracking-tighter uppercase italic">Game<span
+                                class="text-primary">Flux</span></h2>
+                    </div>
+                    <p class="text-slate-500 text-sm leading-relaxed">The world's most trusted gaming community for
+                        verified torrents, updates, and community-driven content. Built for gamers, by gamers.</p>
+                </div>
+                <!-- Links 1 -->
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Platform</h4>
+                    <ul class="flex flex-col gap-2 text-sm text-slate-500">
+                        <li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Site Map</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <!-- Links 2 -->
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Support</h4>
+                    <ul class="flex flex-col gap-2 text-sm text-slate-500">
+                        <li><a class="hover:text-primary transition-colors" href="#">Contact Us</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">DMCA Notice</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">RSS Feed</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <!-- Social -->
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Join Community</h4>
+                    <div class="flex gap-4 mb-4">
+                        <span class="material-symbols-outlined">@tkh1rov.07</span>
+                    </div>
+                    <p class="text-xs text-slate-600 italic">Follow us for real-time update notifications.</p>
+                </div>
+            </div>
+            <div
+                class="border-t border-white/5 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-slate-500">© 2024 GameFlux. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <span class="flex items-center gap-1 text-xs text-slate-600"><span
+                            class="material-symbols-outlined text-xs">bolt</span> Server Status: Online</span>
+                    <span class="flex items-center gap-1 text-xs text-slate-600"><span
+                            class="material-symbols-outlined text-xs">group</span> 12,431 Online</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="./swiper.js"></script>
+    <script src="./index.js"></script>
+</body>
+
+</html>
